@@ -1,0 +1,3 @@
+# Files >100MB are distributed via GitHub Releases (see 02_stock_backup/README.md)
+02_stock_backup/sdc8_rootfs.img
+02_stock_backup/sdc9_snaps.img

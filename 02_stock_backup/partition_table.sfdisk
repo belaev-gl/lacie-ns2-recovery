@@ -1,0 +1,12 @@
+label: dos
+label-id: 0xdc3b70aa
+unit: sectors
+sector-size: 512
+/dev/sdX1 : start=          63, size=     4016187, type=5
+/dev/sdX2 : start=     4016250, size=  1949503815, type=83
+/dev/sdX5 : start=         126, size=      513954, type=82
+/dev/sdX6 : start=      514143, size=       16002, type=83
+/dev/sdX7 : start=      530208, size=       16002, type=fd
+/dev/sdX8 : start=      546273, size=     1702827, type=fd
+/dev/sdX9 : start=     2249163, size=     1751022, type=83
+/dev/sdX10: start=     4000248, size=       16002, type=83

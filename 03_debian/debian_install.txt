@@ -1,0 +1,49 @@
+Debian Installation on LaCie Network Space 2 - Version 2
+=========================================================
+
+Date: 2026-12-11
+Layout: Old LaCie partition structure with sdb10 for kernel
+
+Partition Layout:
+  /dev/sdb1:  1K    extended (container for sdb5-sdb10)
+  /dev/sdb2:  4G    ext3  LABEL=rootfs  (Debian 12 root)
+  /dev/sdb5:  251M  swap  LABEL=swap
+  /dev/sdb6:  7.8M  (unused)
+  /dev/sdb7:  7.8M  RAID member (old LaCie, md0 auto-assembled)
+  /dev/sdb8:  831M  ext3  (old LaCie rootfs UUID, unused)
+  /dev/sdb9:  855M  ext3  LABEL=var
+  /dev/sdb10: 7.8M  RAW   (Debian kernel uImage)
+
+Boot Process:
+  1. U-Boot loads kernel from /dev/sdb10 (like capsule updates)
+  2. Kernel boots with bootargs from U-Boot
+  3. Kernel/initrd looks for rootfs (LABEL=rootfs on sdb2)
+
+System Config:
+  Hostname: lacie-ns2
+  Network: DHCP on eth0
+  SSH: enabled
+  Root password: root (CHANGE IMMEDIATELY)
+  Kernel: 6.5.7-kirkwood-tld-1 (bodhi)
+  DTB: kirkwood-ns2.dtb (embedded in kernel or loaded separately)
+
+Key Points:
+  - sdb10 contains uImage (kernel in u-boot format)
+  - sdb2 contains full Debian 12 bookworm rootfs
+  - Old LaCie RAID structure preserved (sdb7/md0)
+  - Partition layout matches original LaCie structure
+
+Original partition table: /projects/lacie-nas-repair/images/nas_images/sdc_partition_backup.txt
+Stock images: /projects/lacie-nas-repair/images/nas_images/
+
+Testing:
+  1. Put disk back in NAS
+  2. Power on and wait 2-5 minutes
+  3. Check DHCP for new device (hostname: lacie-ns2)
+  4. Try SSH: ssh root@<nas-ip> (password: root)
+
+If boot fails:
+  - U-Boot may not find kernel on sdb10
+  - Bootargs may not specify correct root device
+  - May need UART console to debug
+  - Or restore stock images
