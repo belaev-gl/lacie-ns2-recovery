@@ -16,7 +16,8 @@ PUBLISH/
 └── 04_docs/
     ├── 01_recovery_history.md     ← хронология: что проверялось и что получилось
     ├── 02_stock_os_fixes.md       ← правки штатной ОС (unicorn crash-loop, пароли)
-    └── 03_checklist.md    ← что проверено / что НЕ проверено
+    ├── 03_checklist.md            ← что проверено / что НЕ проверено
+    └── 05_flash_and_partition_guide.md ← пошаговая прошивка: boot → flash → разметка → образы
 ```
 
 ## Оборудование
