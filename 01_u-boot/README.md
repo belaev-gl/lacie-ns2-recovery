@@ -22,6 +22,7 @@
 | `u-boot-ns2-flash512-stockbootargs.bin` | **Полный образ SPI flash 512 КБ**: U-Boot 2025.01 + env с **штатными** bootargs (`root=/dev/sda7 ro reset=0 productType=ASTON_KW`) | Для загрузки **штатной ОС LaCie**. Рекомендуемый вариант по умолчанию |
 | `u-boot-ns2-flash512-env.bin` | То же, но env с bootargs только `console=ttyS0,115200` (root задаётся ядром через CONFIG_CMDLINE) | Для **Debian** (ядро с принудительной командной строкой) |
 | `u-boot-2025.01-netspace-v2.kwb` | «Голый» образ U-Boot с kwb-заголовком, 347 КБ, без env | Для прошивки из U-Boot (`loady`/`tftp` + `sf`) или kwboot |
+| `uboot_catch.sh` | Скрипт захвата autoboot по UART: шлёт пробел+Ctrl-C в порт, пока U-Boot не дойдёт до «Hit any key» / промпта | Для отладки загрузки через UART (без него промпт легко терять) |
 
 Env в обоих 512К-образах одинаковая, отличается только `bootargs`:
 

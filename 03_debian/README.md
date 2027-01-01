@@ -69,8 +69,8 @@ sudo dd if=uImage-ns2-new of=${DISK}10 bs=512
 sync
 ```
 
-Собрать uImage заново (zImage + dtb, пересчёт CRC заголовка) — скрипт в истории
-проекта `build_combined.sh`; проверка заголовка: magic `0x27051956`, hcrc совпадает,
+Собрать uImage заново (zImage + dtb, пересчёт CRC заголовка) — скрипт `build_combined.sh`
+(в этом каталоге); проверка заголовка: magic `0x27051956`, hcrc совпадает,
 `file uImage-ns2-new` показывает `Linux-6.5.7-kirkwood-tld-1 ... Load Address 0x008000`.
 
 ## Загрузка
